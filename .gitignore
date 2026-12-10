@@ -1,0 +1,16 @@
+# Archivos compilados
+simul_ext
+*.o
+*.out
+
+# Particiones
+particion.bin
+cp_seguridad.bin
+
+# Configuracion de Zed
+.zed/
+
+# Archivos temporales
+*.tmp
+*.swp
+*~
