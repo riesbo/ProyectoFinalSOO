@@ -58,14 +58,35 @@ int main() {
   EXT_DATOS memdatos[MAX_BLOQUES_DATOS];
   EXT_DATOS datosfich[MAX_BLOQUES_PARTICION];
   int entradadir;
-  int grabardatos;
+  int grabardatos = 0; // Lo igualamos a 0 ya que es la bandera que nos indica
+                       // si guaradar los datos
   FILE *fent;
 
   // Lectura del fichero completo de una sola vez
-  ...
+  fent = fopen("particion.bin", "r+b");
+  // Ponemos una comprobacion que nos indicque si el fichero se ha abierto
+  // correctamente
+  if (fent == NULL) {
+    perror(
+        "Error al abrir particion.bin"); // perror pertenece a la libreria
+                                         // stdio,h y añade informacion al error
+                                         // producido podriamos utilizar printf
+                                         // pero perror es mejor
+    return 1;
+  }
 
-      fent = fopen("particion.bin", "r+b");
-  fread(&datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION, fent);
+  // Eliminamos el &
+  fread(datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION, fent);
+
+  // Hacemos una comprobacion si el numero de bloques leidos es distinto al
+  // numero esperado
+  if (fread(datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION,
+            fent != MAX_BLOQUES_PARTICION)) {
+    printf("Error al leer la particion completa.\n");
+    fclose(fent);
+    return 1; // con esto evitamos que el programa continue ejecutandose con una
+              // particion incompleta
+  }
 
   memcpy(&ext_superblock, (EXT_SIMPLE_SUPERBLOCK *)&datosfich[0], SIZE_BLOQUE);
   memcpy(&directorio, (EXT_ENTRADA_DIR *)&datosfich[3], SIZE_BLOQUE);
