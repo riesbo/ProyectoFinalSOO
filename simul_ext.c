@@ -12,20 +12,15 @@ int ComprobarComando(char *strcomando, char *orden, char *argumento1,
 
 void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup);
 
-int BuscaFich(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
-              char *nombre);
+int BuscaFich(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, char *nombre);
 
 void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos);
 
-int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
-              char *nombreantiguo, char *nombrenuevo);
+int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, char *nombreantiguo, char *nombrenuevo);
 
-int Imprimir(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
-             EXT_DATOS *memdatos, char *nombre);
+int Imprimir(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, EXT_DATOS *memdatos, char *nombre);
 
-int Borrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
-           EXT_BYTE_MAPS *ext_bytemaps, EXT_SIMPLE_SUPERBLOCK *ext_superblock,
-           char *nombre, FILE *fich);
+int Borrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, EXT_BYTE_MAPS *ext_bytemaps, EXT_SIMPLE_SUPERBLOCK *ext_superblock, char *nombre, FILE *fich);
 
 int Copiar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
            EXT_BYTE_MAPS *ext_bytemaps, EXT_SIMPLE_SUPERBLOCK *ext_superblock,
@@ -60,7 +55,7 @@ int main() {
   FILE *fent;
 
   // Lectura del fichero completo de una sola vez
-  ...
+  //...
 
       fent = fopen("particion.bin", "r+b");
   fread(&datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION, fent);
@@ -99,4 +94,73 @@ int main() {
       return 0;
     }
   }
+}
+
+int BuscaFich(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, char *nombre){
+    (void)inodos; //Evita avisos
+
+    if (directorio == NULL || nombre == NULL){
+        return -1;
+    }
+
+    for (int i = 1; i < MAX_FICHEROS; i++){
+        if(directorio[i].dir_inodo != NULL_INODO && directorio[i].dir_nfich[0] != '\0' && strcmp(directorio[i].dir_nfich, nombre) == 0){
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int Imprimir(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, EXT_DATOS *memdatos, char *nombre){
+
+    if (directorio == NULL || nombre == NULL || inodos == NULL || numbre == NULL){
+        return -1;
+    }
+
+    int idx = BuscaFich(directorio, inodos, nombre);
+    if(idx < 0){
+        printf("El fichero %s no existe", nombre);
+        return -1;
+    }
+
+    unsigned short int num_inodo = directorio[idx].dir_inodo;
+    if(num_inodo == NULL_INODO || num_inodo >= MAX_INODOS){
+        printf("Inodo no válido para %s\n", nombre);
+        return -1;
+    }
+
+    EXT_SIMPLE_INODE inodo = inodos->inode[num_inodo];
+    unsigned int restantes = inodo.size_fichero;
+
+    if (restantes == 0){
+        print("\n");
+        return 0;
+    }
+
+    for (int b = 0; b < MAX_NUMS_BLOQUE_INODO && restantes > 0; b++){
+        unsigned short num_bloque = inodo.i_nbloque[b];
+        if (num_bloque == NULL_BLOQUE){
+            break;
+        }
+
+        int idx_datos = (int)num_bloque - 4;
+        if(idx_datos < 0 || idx_datos >= MAX_BLOQUES_DATOS){
+            return -1;
+        }
+
+        unsigned int a_leer;
+        if (restantes < SIZE_BLOQUE) {
+            a_leer = restantes;
+        } else {
+            a_leer = SIZE_BLOQUE;
+        }
+        for(unsigned int i = 0; i < a_leer; i++){
+            putchar(mem_datos[idx_datos].dato[i]);
+        }
+        restantes -= a_leer;
+    }
+
+    printf("\n");
+    return 0;
 }
