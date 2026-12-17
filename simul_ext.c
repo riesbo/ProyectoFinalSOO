@@ -75,7 +75,7 @@ int main() {
     return 1;
   }
 
-  // Eliminamos el &
+  // Elimniamos el & de &datosfich
   fread(datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION, fent);
 
   // Hacemos una comprobacion si el numero de bloques leidos es distinto al
