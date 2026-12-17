@@ -75,17 +75,15 @@ int main() {
     return 1;
   }
 
-  // Elimniamos el & de &datosfich
-  fread(datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION, fent);
-
   // Hacemos una comprobacion si el numero de bloques leidos es distinto al
   // numero esperado
-  if (fread(datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION,
-            fent != MAX_BLOQUES_PARTICION)) {
+  //
+  if (fread(datosfich, SIZE_BLOQUE, MAX_BLOQUES_PARTICION, fent) !=
+      MAX_BLOQUES_PARTICION) {
     printf("Error al leer la particion completa.\n");
     fclose(fent);
-    return 1; // con esto evitamos que el programa continue ejecutandose con una
-              // particion incompleta
+    return 1; // con esto evitamos que el programa continue ejecutandose con
+              // una particion incompleta
   }
 
   memcpy(&ext_superblock, (EXT_SIMPLE_SUPERBLOCK *)&datosfich[0], SIZE_BLOQUE);
