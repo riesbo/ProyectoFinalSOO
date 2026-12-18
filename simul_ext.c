@@ -102,7 +102,18 @@ int main() {
          sizeof(directorio)); // Eliminamos el & de drectorio proque es un array
                               // y su nombre se puede conbertir en un puntero a
                               // su primer elemnte
-  memcpy(&ext_bytemaps, (EXT_BLQ_INODOS *)&datosfich[1], SIZE_BLOQUE);
+                              //
+                              // No necesitamos tampoco EXT_ENTRADA_DIR para
+                              // utilizar memcpy() Sustiruimos SIZE_BLOQUE por
+                              // sizeof(dorectorio)
+  // Modificamos el memcpy de los bytemaps
+  memcpy(
+      &ext_bytemaps, &datosfich[1],
+      sizeof(ext_bytemaps)); // Hemos eliminado (EXT_BLQ_INODOS *) porque no lo
+                             // necesitamos para ninguna conversion directamnete
+                             // Sustituimos SIZE_BLOQUE por sizeof(eto_bytemaps)
+                             // para utilizar el tamaño real de la estructura y
+                             // asi no utilizar un array
   memcpy(&ext_blq_inodos, (EXT_BLQ_INODOS *)&datosfich[2], SIZE_BLOQUE);
   memcpy(&memdatos, (EXT_DATOS *)&datosfich[4],
          MAX_BLOQUES_DATOS * SIZE_BLOQUE);
