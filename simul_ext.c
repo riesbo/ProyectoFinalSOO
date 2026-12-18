@@ -86,6 +86,7 @@ int main() {
               // una particion incompleta
   }
 
+  // mempcy del superbloque
   memcpy(
       &ext_superblock, &datosfich[0],
       sizeof(ext_superblock)); // Modificamos la linea para que copie el
@@ -94,7 +95,13 @@ int main() {
                                // Quitamos (EXT_SIMPLE_SUPERBLOCK *) porque no
                                // hace falta realizar ninguna conversion
                                // teniendo memcpy()
-  memcpy(&directorio, (EXT_ENTRADA_DIR *)&datosfich[3], SIZE_BLOQUE);
+  // mempcy del directorio
+  // Debemos modificarlo porque tal cual esta puesto es posible que ocurra un
+  // desbordamiento de memoria
+  memcpy(directorio, &datosfich[3],
+         sizeof(directorio)); // Eliminamos el & de drectorio proque es un array
+                              // y su nombre se puede conbertir en un puntero a
+                              // su primer elemnte
   memcpy(&ext_bytemaps, (EXT_BLQ_INODOS *)&datosfich[1], SIZE_BLOQUE);
   memcpy(&ext_blq_inodos, (EXT_BLQ_INODOS *)&datosfich[2], SIZE_BLOQUE);
   memcpy(&memdatos, (EXT_DATOS *)&datosfich[4],
