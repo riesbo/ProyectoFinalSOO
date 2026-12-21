@@ -85,6 +85,7 @@ int BuscaFich(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
               char *nombre) {
   (void)inodos;
 
+  //Posibles errores
   if (directorio == NULL || nombre == NULL) {
     return -1;
   }
@@ -122,11 +123,12 @@ int Imprimir(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
   EXT_SIMPLE_INODE inodo = inodos->blq_inodos[num_inodo];
   unsigned int restantes = inodo.size_fichero;
 
+  //Fichero vacío
   if (restantes == 0) {
     printf("\n");
     return 0;
   }
-
+  //Recorre los bloques
   for (int b = 0; b < MAX_NUMS_BLOQUE_INODO && restantes > 0; b++) {
     unsigned short num_bloque = inodo.i_nbloque[b];
     if (num_bloque == NULL_BLOQUE) {
@@ -149,17 +151,34 @@ int Imprimir(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
   return 0;
 }
 
+//Divide el comando en hasta dos argumentos
 int ComprobarComando(char *strcomando, char *orden, char *argumento1,
                      char *argumento2) {
   orden[0] = '\0';
   argumento1[0] = '\0';
   argumento2[0] = '\0';
-  int n = sscanf(strcomando, "%99s %99s %99s", orden, argumento1, argumento2);
+  int n = sscanf(strcomando, "%99s %99s %99s", orden, argumento1, argumento2); //%99s para evitar desbordamientos de buffer
   return (n >= 1) ? 0 : -1;
 }
+//Mostrar bytemaps
+void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) {
+    (void)ext_bytemaps;
+}
+//Mostrar metadatos principales del superbloque
+void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup) {
+    if(psup == NULL){
+        return;
+    }
+    printf("Inodos totales: %d\n", psup->s_inodes_count);
+    printf("Bloques totales: %d\n", psup->s_blocks_count);
+    printf("Bloques lires: %d\n", psup->s_free_blocks_count);
+    printf("Inodos libres: %d\n", psup->s_free_inodes_count);
+    printf("Primer bloque: %d\n", psup->s_first_data_block);
+    printf("Tamano del bloque: %d\n", psup->s_block_size);
 
-void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) { (void)ext_bytemaps; }
-void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup) { (void)psup; }
+}
+
+//Listar entradas activas del directorio y tamaño del inoso asociado
 void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
   (void)directorio;
   (void)inodos;
