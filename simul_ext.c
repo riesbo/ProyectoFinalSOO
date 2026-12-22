@@ -132,8 +132,16 @@ int main() {
   for (;;) {
     do {
       printf(">> ");
-      fflush(stdin);
-      fgets(comando, LONGITUD_COMANDO, stdin);
+      fflush(stdout); // vaciamos el buffer de salida
+      // sustituimos el fgets porque en caso de que no pueda leer una cadena
+      // porque se alcanza el final de la entrada devolvera dara error
+      // para ello lo mejor es realizar una comprobacion para evitar procesar un
+      // comando que no se haya leido correctamente
+      if (fgets(comando, LONGITUD_COMANDO stdin) == NULL) {
+        fclose(fent);
+        return 1; // Si la lectura no es correcta cierra el fichero
+      }
+
     } while (ComprobarComando(comando, orden, argumento1, argumento2) != 0);
     if (strcmp(orden, "dir") == 0) {
       Directorio(&directorio, &ext_blq_inodos);
