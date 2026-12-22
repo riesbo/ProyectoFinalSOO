@@ -62,7 +62,7 @@ int main() {
                        // si guaradar los datos
   FILE *fent;
 
-  // Lectura del fichero completo de una sola vez
+  // Lectura del fichero completo de una055364 sola vez
   fent = fopen("particion.bin", "r+b");
   // Ponemos una comprobacion que nos indicque si el fichero se ha abierto
   // correctamente
@@ -117,9 +117,16 @@ int main() {
   // Modificamos el memcpy de los inodos
   // Eliminamos la conversion de tipo y usamos sizeof() directamnete para tener
   // el tamaño real de la estructura
-  memcpy(&ext_blq_inodos, &datosfich[2], sizeof(ext_blq_inodos)); //
-  memcpy(&memdatos, (EXT_DATOS *)&datosfich[4],
-         MAX_BLOQUES_DATOS * SIZE_BLOQUE);
+  memcpy(&ext_blq_inodos, &datosfich[2], sizeof(ext_blq_inodos));
+  // Modificamos el memcpy de los datos
+  memcpy(
+      &memdatos, &datosfich[4],
+      sizeof(
+          memdatos)); // Eliminamso (EXT_DATOS *) porque no necesitamos realizar
+                      // una conversion de tipo para utilizar memcpy() El codigo
+                      // original funcionaba pero he preferido dejarlo en el
+                      // mismo formato que las anteriores funciones parq que
+                      // teodas tengan la misma estructura
 
   // Buce de tratamiento de comandos
   for (;;) {
