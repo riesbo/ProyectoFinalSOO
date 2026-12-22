@@ -114,7 +114,10 @@ int main() {
                              // Sustituimos SIZE_BLOQUE por sizeof(eto_bytemaps)
                              // para utilizar el tamaño real de la estructura y
                              // asi no utilizar un array
-  memcpy(&ext_blq_inodos, (EXT_BLQ_INODOS *)&datosfich[2], SIZE_BLOQUE);
+  // Modificamos el memcpy de los inodos
+  // Eliminamos la conversion de tipo y usamos sizeof() directamnete para tener
+  // el tamaño real de la estructura
+  memcpy(&ext_blq_inodos, &datosfich[2], sizeof(ext_blq_inodos)); //
   memcpy(&memdatos, (EXT_DATOS *)&datosfich[4],
          MAX_BLOQUES_DATOS * SIZE_BLOQUE);
 
