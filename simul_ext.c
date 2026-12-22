@@ -137,23 +137,23 @@ int main() {
       // porque se alcanza el final de la entrada devolvera dara error
       // para ello lo mejor es realizar una comprobacion para evitar procesar un
       // comando que no se haya leido correctamente
-      if (fgets(comando, LONGITUD_COMANDO stdin) == NULL) {
+      if (fgets(comando, LONGITUD_COMANDO, stdin) == NULL) {
         fclose(fent);
-        return 1; // Si la lectura no es correcta cierra el fichero
-      }
-
+        return 1;
+      } // Si la lectura no es correcta cierra el fichero
     } while (ComprobarComando(comando, orden, argumento1, argumento2) != 0);
+
     if (strcmp(orden, "dir") == 0) {
-      Directorio(&directorio, &ext_blq_inodos);
+      Directorio(directorio, &ext_blq_inodos);
       continue;
     }
     ...
         // Escritura de metadatos en comandos rename, remove, copy
-        Grabarinodosydirectorio(&directorio, &ext_blq_inodos, fent);
+        Grabarinodosydirectorio(directorio, &ext_blq_inodos, fent);
     GrabarByteMaps(&ext_bytemaps, fent);
     GrabarSuperBloque(&ext_superblock, fent);
     if (grabardatos)
-      GrabarDatos(&memdatos, fent);
+      GrabarDatos(memdatos, fent);
     grabardatos = 0;
     // Si el comando es salir se habrán escrito todos los metadatos
     // faltan los datos y cerrar
