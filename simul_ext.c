@@ -164,8 +164,18 @@ int main() {
 
     // Desarrllamos el comando que muestra el contenido del fichero
     if (strcmp(orden, "imprimir") == 0) {
-      Imprimir(directorio, &ext_blq_inodos, memdatos, argumento1);
+      Imprimir(directorio, &ext_blq_inodos, memdatos,
+               argumento1); //(localizamos el fichero, consultamos su inodo,
+                            // accedemos a su contenido, nombre del fichero que
+                            // queremos imprimir)
       continue;
+    }
+
+    // Añadimos el comando rename
+    if (strcmp(orden, "rename") == 0) {
+      if (Renombrar(directorio, &ext_blq_inodos, argumento1, argumento2) != 0) {
+        continue;
+      }
     }
     ...
         // Escritura de metadatos en comandos rename, remove, copy
