@@ -408,5 +408,10 @@ int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
     }
   }
 
-  return 1;
+  // Cambiamos el nombre antiguo del fichero por el nuevo
+  strcpy(directorio[posicion].dir_nfich, nombrenuevo);
+
+  printf("Fichero renombrado correctamente.\n");
+
+  return 0;
 }
