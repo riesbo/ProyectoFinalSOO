@@ -353,9 +353,9 @@ void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
       printf("Tamanhoo: %u bytes\n", inodos->blq_inodos[numInodo].size_fichero);
       printf("Bloques de datos: ");
 
-      for (j = 0; j < MAX_BLOQUES_PARTICION; j++) {
+      for (j = 0; j < MAX_NUMS_BLOQUE_INODO; j++) {
         // Comprobamos que el bloque este asignado al fichero
-        if (inodos->blq_inodos[numInodo].i_nbloque != NULL_BLOQUE) {
+        if (inodos->blq_inodos[numInodo].i_nbloque[j] != NULL_BLOQUE) {
           printf("%u ",
                  (unsigned int)inodos->blq_inodos[numInodo].i_nbloque[j]);
         }
@@ -412,6 +412,106 @@ int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
   strcpy(directorio[posicion].dir_nfich, nombrenuevo);
 
   printf("Fichero renombrado correctamente.\n");
+
+  return 0;
+}
+
+// Pasamos ahora a desarrollar el comando Borrar() el cual nos permite eliminar
+// un fichero de nuestra particion
+// Comenzamos a desarrollar la funcion Borrar()
+// Esta funcion nos permite eliminar un fichero de nuestra particion
+// Pasamos ahora a desarrollar el comando Borrar() el cual nos permite eliminar
+// un fichero de nuestra particion
+// Comenzamos a desarrollar la funcion Borrar()
+// Esta funcion nos permite eliminar un fichero de nuestra particion
+int Borrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
+           EXT_BYTE_MAPS *ext_bytemaps, EXT_SIMPLE_SUPERBLOCK *ext_superblock,
+           char *nombre, FILE *fich) {
+
+  int i;
+  int posicion = -1;
+  unsigned short int numInodo;
+  unsigned short int numBloque;
+
+  // Buscamos el fichero que queremos eliminar
+  for (i = 0; i < MAX_FICHEROS; i++) {
+
+    if (directorio[i].dir_inodo != NULL_INODO &&
+        directorio[i].dir_inodo < MAX_INODOS &&
+        strcmp(directorio[i].dir_nfich, nombre) == 0) {
+
+      posicion = i;
+      break;
+    }
+  }
+
+  // Comprobamos si hemos encontrado el fichero
+  if (posicion == -1) {
+    printf("El fichero que queremos eliminar no existe.\n");
+    return 1;
+  }
+
+  // Obtenemos el numero de inodo asociado al fichero
+  numInodo = directorio[posicion].dir_inodo;
+
+  // Comprobamos que no sea un inodo reservado
+  if (numInodo < 3) {
+    printf("No se puede eliminar un inodo reservado.\n");
+    return 1;
+  }
+
+  // Comprobamos que los bloques asignados sean validos
+  for (i = 0; i < MAX_NUMS_BLOQUE_INODO; i++) {
+
+    numBloque = inodos->blq_inodos[numInodo].i_nbloque[i];
+
+    if (numBloque != NULL_BLOQUE &&
+        (numBloque < PRIM_BLOQUE_DATOS || numBloque >= MAX_BLOQUES_PARTICION)) {
+
+      printf("El fichero contiene un bloque no valido.\n");
+      return 1;
+    }
+  }
+
+  // Liberamos los bloques de datos asociados al fichero
+  for (i = 0; i < MAX_NUMS_BLOQUE_INODO; i++) {
+
+    numBloque = inodos->blq_inodos[numInodo].i_nbloque[i];
+
+    if (numBloque != NULL_BLOQUE) {
+
+      if (ext_bytemaps->bmap_bloques[numBloque] == 1) {
+
+        ext_bytemaps->bmap_bloques[numBloque] = 0;
+        ext_superblock->s_free_blocks_count++;
+      }
+    }
+  }
+
+  // Liberamos el inodo asociado al fichero
+  if (ext_bytemaps->bmap_inodos[numInodo] == 1) {
+
+    ext_bytemaps->bmap_inodos[numInodo] = 0;
+    ext_superblock->s_free_inodes_count++;
+  }
+
+  // Ponemos el tamaño del fichero a cero
+  inodos->blq_inodos[numInodo].size_fichero = 0;
+
+  // Eliminamos las referencias a los bloques de datos
+  for (i = 0; i < MAX_NUMS_BLOQUE_INODO; i++) {
+
+    inodos->blq_inodos[numInodo].i_nbloque[i] = NULL_BLOQUE;
+  }
+
+  // Liberamos la entrada del directorio
+  directorio[posicion].dir_inodo = NULL_INODO;
+
+  // Eliminamos el nombre del fichero
+  memset(directorio[posicion].dir_nfich, 0, LEN_NFICH);
+
+  // Informamos al usuario de que el fichero se ha eliminado
+  printf("Fichero eliminado correctamente.\n");
 
   return 0;
 }
