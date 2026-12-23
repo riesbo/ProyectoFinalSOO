@@ -185,9 +185,19 @@ int main() {
         continue;
       }
     }
-    ...
-        // Escritura de metadatos en comandos rename, remove, copy
-        Grabarinodosydirectorio(directorio, &ext_blq_inodos, fent);
+
+    // Añadimos el comando copy que nos servira para crear una copia de un
+    // fichero existente dentro de nuestra particion
+    if (strcmp(orden, "copy") == 0) {
+      if (Copiar(directorio, &ext_blq_inodos, &ext_bytemaps, &ext_superblock,
+                 memdatos, argumento1, argumento2, fent) != 0) {
+        continue;
+      }
+      grabardatos = 1;
+    }
+
+    // Escritura de metadatos en comandos rename, remove, copy
+    Grabarinodosydirectorio(directorio, &ext_blq_inodos, fent);
     GrabarByteMaps(&ext_bytemaps, fent);
     GrabarSuperBloque(&ext_superblock, fent);
     if (grabardatos)
