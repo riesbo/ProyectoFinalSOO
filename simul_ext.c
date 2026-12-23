@@ -144,7 +144,14 @@ int main() {
     } while (ComprobarComando(comando, orden, argumento1, argumento2) != 0);
 
     if (strcmp(orden, "dir") == 0) {
-      Directorio(directorio, &ext_blq_inodos);
+      LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK * psup);
+      continue;
+    }
+
+    // Implemenntamos la llamada al comando que nos va a mostrar la informacion
+    // del superbloque
+    if (strcmp(orden, "info") == 0) {
+      DirectorioBloque(&ext_superblock);
       continue;
     }
     ...
@@ -158,7 +165,7 @@ int main() {
     // Si el comando es salir se habrán escrito todos los metadatos
     // faltan los datos y cerrar
     if (strcmp(orden, "salir") == 0) {
-      GrabarDatos(&memdatos, fent);
+      GrabarDatos(memdatos, fent);
       fclose(fent);
       return 0;
     }
