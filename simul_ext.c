@@ -212,6 +212,7 @@ int main() {
       GrabarByteMaps(&ext_bytemaps, fent);
       GrabarSuperBloque(&ext_superblock, fent);
     }
+
     if (grabardatos) {
       GrabarDatos(memdatos, fent);
     }
@@ -239,7 +240,25 @@ int ComprobarComando(char *strcomando, char *orden, char *argumento1,
   char extra[LONGITUD_COMANDO];
   // Separamos el comando y sus argumentos y almacenamos el numero de elemntos
   // leidias
-  numElementos = scanf(strcomando, "%99s %99s %99s %99s", orden, argumento1,
-                       argumento2, extra);
+  numElementos = sscanf(strcomando, "%99s %99s %99s %99s", orden, argumento1,
+                        argumento2, extra);
+
+  if (numElementos <= 0) {
+    printf("No se ha introducido ningun comando.\n");
+    return 1;
+  }
+
+  // Comprobamos los comandos que no necesitan argumentos
+  if (strcmp(orden, "info") == 0 || strcmp(orden, "bytemaps") == 0 ||
+      strcmp(orden, "dir") == 0 || strcmp(orden, "salir") == 0) {
+
+    if (numElementos == 1) {
+      return 0;
+    } else {
+      printf("Este comando no admite argumentos.\n");
+      return 1;
+    }
+  }
+
   return 1;
 }
