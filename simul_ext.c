@@ -310,7 +310,7 @@ void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) {
 
   printf("Bytemap de bloques:\n");
 
-  for (i = 0; i < MAX_BLOQUES_PARTICION; i++) {
+  for (i = 0; i < 25; i++) {
     printf("%u ", (unsigned int)ext_bytemaps->bmap_bloques[i]);
   }
 
@@ -339,7 +339,7 @@ void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
   unsigned short int numInodo;
 
   // Recorremos todas las entradas del directorio
-  for (i = 0; i < MAX_FICHEROS; i++) {
+  for (i = 1; i < MAX_FICHEROS; i++) {
 
     // Comprobamos que la entrada no este libre
     if (directorio[i].dir_inodo != NULL_INODO &&
@@ -381,7 +381,7 @@ int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
   }
 
   // Buscamos el fichero que queremos renombrar
-  for (i = 0; i < MAX_FICHEROS; i++) {
+  for (i = 1; i < MAX_FICHEROS; i++) {
     if (directorio[i].dir_inodo != NULL_INODO &&
         directorio[i].dir_inodo < MAX_INODOS &&
         strcmp(directorio[i].dir_nfich, nombreantiguo) == 0) {
