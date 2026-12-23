@@ -151,7 +151,14 @@ int main() {
     // Implemenntamos la llamada al comando que nos va a mostrar la informacion
     // del superbloque
     if (strcmp(orden, "info") == 0) {
-      DirectorioBloque(&ext_superblock);
+      LeeSuperBloque(&ext_superblock);
+      continue;
+    }
+
+    // Añadimos el comando bytemaps que nos permite consultar que bloques e
+    // inodos de la particion estan librez y cuales no
+    if (strcmp(orden, "bytemaps") == 0) {
+      Printbytemaps(&ext_bytemaps);
       continue;
     }
     ...
