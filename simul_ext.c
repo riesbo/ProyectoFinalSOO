@@ -282,5 +282,8 @@ int ComprobarComando(char *strcomando, char *orden, char *argumento1,
     }
   }
 
+  // Informamos al usuario de si ha introducido un comando desconocido
+  printf("Comando desconocido.\n");
+
   return 1;
 }
