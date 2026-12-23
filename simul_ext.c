@@ -352,14 +352,15 @@ void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
       printf("Inodo: %u\n", (unsigned int)numInodo);
       printf("Tamanhoo: %u bytes\n", inodos->blq_inodos[numInodo].size_fichero);
       printf("Bloques de datos: ");
+
       for (j = 0; j < MAX_BLOQUES_PARTICION; j++) {
         // Comprobamos que el bloque este asignado al fichero
         if (inodos->blq_inodos[numInodo].i_nbloque != NULL_BLOQUE) {
-          printf("%U ",
+          printf("%u ",
                  (unsigned int)inodos->blq_inodos[numInodo].i_nbloque[j]);
         }
       }
-      printf("\n\n")
+      printf("\n\n");
     }
   }
 }
