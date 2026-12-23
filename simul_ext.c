@@ -323,3 +323,25 @@ void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) {
 
   printf("\n");
 }
+
+// Vamos a desarrollar e implementar la funcion direcotrio, la cual nos va a
+// servir para que cuando se ejecute el usuario introducxa el comando dir y nos
+// muestre loos ficheors guardados en nuestra particion
+// se mostrarar tanto el nombre del fichoero como el inodo asociado a este, el
+// tamaño en bytes y los bloques de datos que ocupa
+// Desarrollamos la funcion que muestra los ficheros del directorio
+void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
+
+  int i;
+
+  // Recorremos todas las entradas del directorio
+  for (i = 0; i < MAX_FICHEROS; i++) {
+
+    // Comprobamos que la entrada no este libre
+    if (directorio[i].dir_inodo != NULL_INODO &&
+        directorio[i].dir_inodo < MAX_INODOS) {
+
+      printf("Nombre: %s\n", directorio[i].dir_nfich);
+    }
+  }
+}
