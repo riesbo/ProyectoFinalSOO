@@ -161,6 +161,12 @@ int main() {
       Printbytemaps(&ext_bytemaps);
       continue;
     }
+
+    // Desarrllamos el comando que muestra el contenido del fichero
+    if (strcmp(orden, "imprimir") == 0) {
+      Imprimir(directorio, &ext_blq_inodos, memdatos, argumento1);
+      continue;
+    }
     ...
         // Escritura de metadatos en comandos rename, remove, copy
         Grabarinodosydirectorio(directorio, &ext_blq_inodos, fent);
