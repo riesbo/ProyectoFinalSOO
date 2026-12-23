@@ -298,3 +298,28 @@ void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup) {
   printf("Primer bloque de datos: %u\n", psup->s_first_data_block);
   printf("Tamaño del bloque: %u bytes\n", psup->s_block_size);
 }
+
+// Vamos a desarrollar ahora la funcion printBytemaps
+// Esta fucnion nos indica que que indoso de nuestra particion estan libre y
+// cuales no cuano se intordice el comando bytemaps
+void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) {
+
+  int i;
+
+  printf("Bytemap de bloques:\n");
+
+  for (i = 0; i < MAX_BLOQUES_PARTICION; i++) {
+    printf("%u ", (unsigned int)ext_bytemaps->bmap_bloques[i]);
+  }
+
+  printf("\n");
+
+  // Recorremos el bytemap de los inodos
+  printf("Bytemap de inodos:\n");
+
+  for (i = 0; i < MAX_INODOS; i++) {
+    printf("%u ", (unsigned int)ext_bytemaps->bmap_inodos[i]);
+  }
+
+  printf("\n");
+}
