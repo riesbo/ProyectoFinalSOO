@@ -196,13 +196,28 @@ int main() {
       grabardatos = 1;
     }
 
-    // Escritura de metadatos en comandos rename, remove, copy
-    Grabarinodosydirectorio(directorio, &ext_blq_inodos, fent);
-    GrabarByteMaps(&ext_bytemaps, fent);
-    GrabarSuperBloque(&ext_superblock, fent);
-    if (grabardatos)
+    // Guaramos los metadatos en cuando corresponde
+    // Modificamos la escritura de metadatos para que solamente se realice
+    // cuando se ejecuten los comandos rename, remove, copy o salir.
+    // De esta manera evitamos escrituras innecesarias en la particion
+    // si se introduce un comando desconocido que supera la validacion.
+    // Mantenemos la bandera grabardatos para guardar el contenido de los
+    // bloques de datos cuando se realiza una copia correctamente.
+    // Finalmente, volvemos a poner la bandera a 0 para evitar que se
+    // vuelvan a guardar los datos al ejecutar el siguiente comando.
+    if (strcmp(orden, "rename") == 0 || strcmp(orden, "remove") == 0 ||
+        strcmp(orden, "copy") == 0 || strcmp(orden, "salir") == 0) {
+
+      Grabarinodosydirectorio(directorio, &ext_blq_inodos, fent);
+      GrabarByteMaps(&ext_bytemaps, fent);
+      GrabarSuperBloque(&ext_superblock, fent);
+    }
+    if (grabardatos) {
       GrabarDatos(memdatos, fent);
+    }
+
     grabardatos = 0;
+
     // Si el comando es salir se habrán escrito todos los metadatos
     // faltan los datos y cerrar
     if (strcmp(orden, "salir") == 0) {
