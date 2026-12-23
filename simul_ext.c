@@ -2,6 +2,7 @@
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
+#include <type_traits>
 
 #define LONGITUD_COMANDO 100
 
@@ -333,6 +334,7 @@ void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) {
 void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
 
   int i;
+  unsigned short int numInodo;
 
   // Recorremos todas las entradas del directorio
   for (i = 0; i < MAX_FICHEROS; i++) {
@@ -341,7 +343,12 @@ void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
     if (directorio[i].dir_inodo != NULL_INODO &&
         directorio[i].dir_inodo < MAX_INODOS) {
 
-      printf("Nombre: %s\n", directorio[i].dir_nfich);
+      numInodo = directorio[i].dir_inodo; // Con esto obtenemos el numero de
+                                          // inodo asociuado al fichero
+      printf("Nombre: %s\n",
+             directorio[i].dir_nfich); // Mostramos el nombre del fichero
+      printf("Inodo: %u\n", (unsigned int)numInodo);
+      printf("Tamño: %u bytes\n", inodos->blq_inodos[numInodo].size_fichero);
     }
   }
 }
