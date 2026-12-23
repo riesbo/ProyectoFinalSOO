@@ -2,7 +2,8 @@
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
-#include <type_traits>
+// #include <type_traits> Dejamos esta libreria comantada porque genera
+// problemas
 
 #define LONGITUD_COMANDO 100
 
@@ -334,6 +335,7 @@ void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) {
 void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
 
   int i;
+  int j;
   unsigned short int numInodo;
 
   // Recorremos todas las entradas del directorio
@@ -348,7 +350,16 @@ void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
       printf("Nombre: %s\n",
              directorio[i].dir_nfich); // Mostramos el nombre del fichero
       printf("Inodo: %u\n", (unsigned int)numInodo);
-      printf("Tamño: %u bytes\n", inodos->blq_inodos[numInodo].size_fichero);
+      printf("Tamanhoo: %u bytes\n", inodos->blq_inodos[numInodo].size_fichero);
+      printf("Bloques de datos: ");
+      for (j = 0; j < MAX_BLOQUES_PARTICION; j++) {
+        // Comprobamos que el bloque este asignado al fichero
+        if (inodos->blq_inodos[numInodo].i_nbloque != NULL_BLOQUE) {
+          printf("%U ",
+                 (unsigned int)inodos->blq_inodos[numInodo].i_nbloque[j]);
+        }
+      }
+      printf("\n\n")
     }
   }
 }
