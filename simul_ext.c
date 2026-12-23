@@ -162,7 +162,26 @@ int ComprobarComando(char *strcomando, char *orden, char *argumento1,
 }
 //Mostrar bytemaps
 void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps) {
-    (void)ext_bytemaps;
+    if (ext_bytemaps == NULL) {
+        return;
+    }
+
+    printf("Bytemap inodos %d: \n", MAX_INODOS);
+    for(int i = 0; i < MAX_INODOS; i++){
+        printf("%u", ext_bytemaps->bmap_inodos[i]);
+    }
+    printf("\n");
+
+    printf("Bytemap bloques %d: \n", MAX_BLOQUES_PARTICION);
+    for (int i = 0; i < MAX_BLOQUES_PARTICION; i++){
+        printf("%u", ext_bytemaps->bmap_bloques[i]);
+        if((i+1) % 16 == 0){
+            printf("\n");
+        }
+    }
+    if (MAX_BLOQUES_PARTICION % 16 != 0) {
+        printf("\n");
+    }
 }
 //Mostrar metadatos principales del superbloque
 void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup) {
@@ -180,6 +199,15 @@ void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup) {
 
 //Listar entradas activas del directorio y tamaño del inoso asociado
 void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
-  (void)directorio;
-  (void)inodos;
+  if (directorio == NULL || inodos == NULL) {
+    return;
+  }
+
+  printf("%-20s %-8s %-10s\n", "NOMBRE", "INODO", "TAMANO");
+  for (int i = 1; i < MAX_FICHEROS; i++) {
+      unsigned short num_inodo = directorio[i].dir_inodo;
+      if (num_inodo != NULL_INODO && num_inodo < MAX_INODOS && directorio[i].dir_nfich[0] != '\0') {
+          printf("%-20s %-8u %-10u\n", directorio[i].dir_nfich, num_inodo, inodos->blq_inodos[num_inodo].size_fichero);
+    }
+  }
 }
