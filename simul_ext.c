@@ -260,5 +260,16 @@ int ComprobarComando(char *strcomando, char *orden, char *argumento1,
     }
   }
 
+  // Comprobamos que los comandos necesitan un argumento
+  if (strcmp(orden, "imprimir") == 0 || strcmp(orden, "remove") == 0) {
+
+    if (numElementos == 2) {
+      return 0;
+    } else {
+      printf("Este comando necesita exactamente un argumento.\n");
+      return 1;
+    }
+  }
+
   return 1;
 }
