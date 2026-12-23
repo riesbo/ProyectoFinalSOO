@@ -177,6 +177,14 @@ int main() {
         continue;
       }
     }
+
+    // Añadimos el comando remove
+    if (strcmp(orden, "remove") == 0) {
+      if (Borrar(directorio, &ext_blq_inodos, &ext_bytemaps, &ext_superblock,
+                 argumento1, fent) != 0) {
+        continue;
+      }
+    }
     ...
         // Escritura de metadatos en comandos rename, remove, copy
         Grabarinodosydirectorio(directorio, &ext_blq_inodos, fent);
