@@ -227,3 +227,19 @@ int main() {
     }
   }
 }
+
+// Comenzamos con el desarrollo y la implementacion de las funcioones
+
+// Desarrllamos la fucnion que se ocupa de de comprobar el comando,
+// esta funcion se ocupa de separar y validar los comandos que son introducidos
+// por el usuario
+int ComprobarComando(char *strcomando, char *orden, char *argumento1,
+                     char *argumento2) {
+  int numElementos;
+  char extra[LONGITUD_COMANDO];
+  // Separamos el comando y sus argumentos y almacenamos el numero de elemntos
+  // leidias
+  numElementos = scanf(strcomando, "%99s %99s %99s %99s", orden, argumento1,
+                       argumento2, extra);
+  return 1;
+}
