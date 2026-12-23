@@ -271,5 +271,16 @@ int ComprobarComando(char *strcomando, char *orden, char *argumento1,
     }
   }
 
+  // Realizamos una comprobacion de los comandos que necesitan 2 argumentos
+  if (strcmp(orden, "rename") == 0 || strcmp(orden, "copy") == 0) {
+
+    if (numElementos == 3) {
+      return 0;
+    } else {
+      printf("El comando requiere 2 argumentos exactos.\n");
+      return 1;
+    }
+  }
+
   return 1;
 }
