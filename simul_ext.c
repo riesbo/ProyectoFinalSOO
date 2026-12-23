@@ -364,3 +364,49 @@ void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos) {
     }
   }
 }
+
+// Comenzamos a desarrollar la funcion Renombrar()
+//  Desarrollamos la funcion que permite cambiar el nombre de un fichero
+int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
+              char *nombreantiguo, char *nombrenuevo) {
+
+  int i;             // Con i reocrreremos las entradas del directorio
+  int posicion = -1; // Inicializamos la posicion en -1 para indicar que todavia
+                     // no lo hemos encontrado
+  // Comprobamos que la longitud del nuevo nombre sea valida
+  if (strlen(nombrenuevo) >= LEN_NFICH || strlen(nombrenuevo) == 0) {
+
+    printf("El nuevo nombre del fichero no es valido.\n");
+    return 1;
+  }
+
+  // Buscamos el fichero que queremos renombrar
+  for (i = 0; i < MAX_FICHEROS; i++) {
+    if (directorio[i].dir_inodo != NULL_INODO &&
+        directorio[i].dir_inodo < MAX_INODOS &&
+        strcmp(directorio[i].dir_nfich, nombreantiguo) == 0) {
+
+      posicion = i;
+      break;
+    }
+  }
+
+  // Comprobamos si hemos encontrado el fichero
+  if (posicion == -1) {
+    printf("El fichero no existe.\n");
+    return 1;
+  }
+
+  // Comprobamos que el nuevo nombre no este siendo utilizado
+  for (i = 0; i < MAX_FICHEROS; i++) {
+
+    if (directorio[i].dir_inodo != NULL_INODO &&
+        strcmp(directorio[i].dir_nfich, nombrenuevo) == 0) {
+
+      printf("Ya existe un fichero con ese nombre.\n");
+      return 1;
+    }
+  }
+
+  return 1;
+}
