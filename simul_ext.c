@@ -287,3 +287,14 @@ int ComprobarComando(char *strcomando, char *orden, char *argumento1,
 
   return 1;
 }
+
+// Vamos a desarrollar la funcion LeeSuperBloque que nos muestra la informacion
+// del spuerbloqeu
+void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup) {
+  printf("Numero total de inodos: %u\n", psup->s_inodes_count);
+  printf("Numero total de bloques: %u\n", psup->s_blocks_count);
+  printf("Numero de bloques libres: %u\n", psup->s_free_blocks_count);
+  printf("Numero de inodos libres: %u\n", psup->s_free_inodes_count);
+  printf("Primer bloque de datos: %u\n", psup->s_first_data_block);
+  printf("Tamaño del bloque: %u bytes\n", psup->s_block_size);
+}
