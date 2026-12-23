@@ -144,7 +144,7 @@ int main() {
     } while (ComprobarComando(comando, orden, argumento1, argumento2) != 0);
 
     if (strcmp(orden, "dir") == 0) {
-      LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK * psup);
+      Directorio(directorio, &ext_blq_inodos);
       continue;
     }
 
